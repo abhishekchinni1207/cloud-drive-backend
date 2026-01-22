@@ -21,28 +21,18 @@ import trashRoutes from './routes/trash.routes.js';
 const app = express();
 
 app.use(cors({
-  origin: (origin, callback) => {
-    const allowedOrigins = [
-      'http://localhost:5173',
-      'https://cloud-drive-frontend-kappa.vercel.app',
-    ];
-
-    // allow server-to-server / curl / Postman
-    if (!origin) return callback(null, true);
-
-    if (allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-
-    return callback(new Error('CORS not allowed'));
-  },
+  origin: [
+    'http://localhost:5173',
+    'https://cloud-drive-frontend-kappa.vercel.app'
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
 }));
 
-
-
 app.use(express.json());
+
+
 
 
 
